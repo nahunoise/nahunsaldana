@@ -2,56 +2,109 @@
 import Layout from "../layouts/Layout.astro";
 import Navbar from "../components/navbar.astro";
 import Footer from "../components/footer.astro";
-
 ---
 
 <Layout title="Inicio">
-   <Navbar />
-  <div class="container">
- 
+  <Navbar />
 
- 
-    <main class="hero">
-     <br></br>
-       <br></br>
-       
+  <main class="hero-bg">
+    <!-- Video de fondo -->
+    <video
+      class="bg-video"
+      src="/video-hero.mp4"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="auto"
+    ></video>
+
+    <!-- Capa blanca degradada: más opaca a la izquierda (lectura) y más limpia a la derecha (video) -->
+    <div class="hero-overlay"></div>
+
+    <!-- Contenido alineado a la izquierda -->
+    <div class="hero-content">
       <h1>
         Convierto visiones de impacto en productos, servicios y organizaciones que funcionan.
-        
       </h1>
 
-   
       <h2>
-       Acompaño a instituciones y líderes empresariales desde el diseño estratégico hasta el lanzamiento, integrando tecnología, negocio y naturaleza en un mismo modelo.
+        Acompaño a instituciones y líderes empresariales desde el diseño estratégico hasta el lanzamiento, integrando tecnología, negocio y naturaleza en un mismo modelo.
       </h2>
 
-      
-  
-<!-- Widget normal de Vapi -->
-      <script 
-        src="https://unpkg.com/@vapi-ai/client-sdk-react/dist/embed/widget.umd.js" 
-        async 
-        type="text/javascript"
-      ></script>
+      <div class="hero-buttons">
+        <a href="/projects" class="btn btn-secondary">VER PROYECTOS</a>
+      </div>
+    </div>
+  </main>
 
-      <vapi-widget
-        public-key="9c013bc3-c3cc-4d35-8daa-a84c50e43f1e"
-        assistant-id="5725b18b-a802-40f0-8433-67ec6aca0ecf"
-        mode="voice"
-        theme="dark"
-        position="bottom-right"
-        size="compact"
-        start-button-text="Chat AI"
-      ></vapi-widget>
-<div class="hero-buttons">
 
-  <a href="/projects" class="btn btn-secondary">VER PROYECTOS</a>
-</div>
-   
-  
-   
-</main>
 
-  
+
+
   <Footer />
 </Layout>
+
+<style>
+  .hero-bg {
+    position: relative;
+    width: 100%;
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start; /* Alinea el bloque a la izquierda */
+    overflow: hidden;
+    text-align: left;
+    color: #0d0d0d;
+  }
+
+  .bg-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+  }
+
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    /* Blanco fuerte a la izquierda (88%) que se abre hacia la derecha (45%) */
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.424) 0%,
+      rgba(255, 255, 255, 0.59) 55%,
+      rgba(77, 111, 78, 0.679) 100%
+    );
+    z-index: 1;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 720px;
+    padding: 4rem 1.5rem 4rem clamp(1.5rem, 6vw, 6rem);
+  }
+
+  .hero-content h1 {
+    font-size: clamp(2rem, 4.5vw, 3.3rem);
+    line-height: 1.15;
+    margin-bottom: 1.25rem;
+    color: #0d0d0d;
+  }
+
+  .hero-content h2 {
+    font-size: clamp(1.05rem, 1.7vw, 1.3rem);
+    font-weight: 400;
+    line-height: 1.55;
+    margin-bottom: 2rem;
+    color: #2b2b2b;
+  }
+
+  .hero-buttons {
+    display: flex;
+    justify-content: flex-start;
+    gap: 1rem;
+  }
+</style>

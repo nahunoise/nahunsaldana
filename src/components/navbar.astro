@@ -13,7 +13,7 @@ const menu = {
     projects: "PROYECTOS",
     services: "SERVICIOS",
     libros: "MIS LIBROS", // <--- Nueva etiqueta en ES
-    jardin: "JARDÍN DIGITAL",
+    investigacion: "INVESTIGACIÓN",
     contact: "CONTACTO",
     links: {
       home: "/",
@@ -21,26 +21,26 @@ const menu = {
       projects: "/projects",
       services: "/servicios",
       libros: "/libros", // <--- Nueva ruta en ES
-      jardin: "/jardindigital",
+      investigacion: "/investigacion",
       contact: "/contact",
       switch: "/en/",
       switchLabel: "EN"
     }
   },
-  en: {
+ en: {
     about: "ABOUT ME",
     projects: "PROJECTS",
     services: "SERVICES",
-    libros: "MY BOOKS", // <--- Nueva etiqueta en EN
-    jardin: "DIGITAL GARDEN",
+    libros: "MY BOOKS",
+    investigacion: "RESEARCH",
     contact: "CONTACT",
     links: {
       home: "/en/",
       about: "/en/about",
       projects: "/en/projects",
       services: "/en/services",
-      libros: "/en/books", // <--- Nueva ruta en EN (asegúrate de crear esta carpeta en pages/en/)
-      jardin: "/en/jardindigital",
+      libros: "/en/books",
+      investigacion: "/en/research", // <--- Antes decía "research:" y rompía el enlace
       contact: "/en/contact",
       switch: "/",
       switchLabel: "ES"
@@ -64,7 +64,7 @@ const t = menu[lang as keyof typeof menu];
         <li><a href={t.links.projects}>{t.projects}</a></li>
         <li><a href={t.links.services}>{t.services}</a></li>
         <li><a href={t.links.libros}>{t.libros}</a></li>
-        <li><a href={t.links.jardin}>{t.jardin}</a></li>
+        <li><a href={t.links.investigacion}>{t.investigacion}</a></li>
         <li><a href={t.links.contact}>{t.contact}</a></li>
 
         <li class="lang-selector">

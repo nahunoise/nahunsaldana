@@ -1,0 +1,37 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../../layouts/Layout.astro';
+import Navbar from '../../../components/navbar.astro';
+
+const posts = await getCollection('investigacion');
+
+const sortedPosts = posts.sort(
+  (a, b) => new Date(b.data.date).valueOf() - new Date(a.data.date).valueOf()
+);
+---
+
+<Layout title="Investigación | Nahun Saldaña">
+  <Navbar />
+
+  <main style="max-width: 720px; margin: 0 auto; padding: 3rem 1.5rem;">
+    <header style="margin-bottom: 3rem;">
+      <h1>Investigación</h1>
+      <p>
+        Notes, essays, and learnings on strategic and regenerative design,
+        Nature-based Solutions (NbS), and ecosystem restoration.
+      </p>
+    </header>
+
+    <section style="display: flex; flex-direction: column; gap: 1.5rem;">
+      {sortedPosts.map((post) => (
+        <article style="border: 1px solid rgba(0,0,0,0.1); border-radius: 10px;">
+          <a href={`/en/research/${post.id}`} style="display: block; padding: 1.5rem; text-decoration: none; color: inherit;">
+            <small style="opacity: 0.6;">{post.data.date}</small>
+            <h2 style="margin: 0.4rem 0 0.6rem;">{post.data.title}</h2>
+            {post.data.description && <p style="margin: 0; opacity: 0.8;">{post.data.description}</p>}
+          </a>
+        </article>
+      ))}
+    </section>
+  </main>
+</Layout>
