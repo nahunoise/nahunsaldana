@@ -25,11 +25,11 @@ import Footer from "../components/footer.astro";
     <!-- Contenido alineado a la izquierda -->
     <div class="hero-content">
       <h1>
-        Convierto visiones de impacto en productos, servicios y organizaciones que funcionan.
+        Conecto estrategia, negocio y ecología para hacer viables proyectos complejos.
       </h1>
 
       <h2>
-        Acompaño a instituciones y líderes empresariales desde el diseño estratégico hasta el lanzamiento, integrando tecnología, negocio y naturaleza en un mismo modelo.
+        Acompaño a instituciones y líderes empresariales desde el diseño estratégico hasta la ejecución, integrando tecnología y restauración de ecosistemas en modelos rentables.
       </h2>
 
       <div class="hero-buttons">
@@ -37,10 +37,6 @@ import Footer from "../components/footer.astro";
       </div>
     </div>
   </main>
-
-
-
-
 
   <Footer />
 </Layout>
@@ -70,10 +66,9 @@ import Footer from "../components/footer.astro";
   .hero-overlay {
     position: absolute;
     inset: 0;
-    /* Blanco fuerte a la izquierda (88%) que se abre hacia la derecha (45%) */
     background: linear-gradient(
       90deg,
-      rgba(255, 255, 255, 0.424) 0%,
+      rgba(255, 255, 255, 0.948) 0%,
       rgba(255, 255, 255, 0.59) 55%,
       rgba(77, 111, 78, 0.679) 100%
     );
@@ -106,5 +101,22 @@ import Footer from "../components/footer.astro";
     display: flex;
     justify-content: flex-start;
     gap: 1rem;
+  }
+
+  .hero-buttons .btn-secondary {
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.15s ease;
+  }
+
+  .hero-buttons .btn-secondary:hover {
+    background-color: var(--color-strong); /* #003414 */
+    border-color: var(--color-strong);
+    color: #ffffff;
+  }
+
+  .hero-buttons .btn-secondary:active {
+    background-color: var(--color-foreground); /* #083b22 */
+    border-color: var(--color-foreground);
+    color: #ffffff;
+    transform: scale(0.98);
   }
 </style>

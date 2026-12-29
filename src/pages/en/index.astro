@@ -6,41 +6,117 @@ import Footer from "../../components/footer.astro";
 
 <Layout title="Home">
   <Navbar />
-  <div class="container">
-    <main class="hero">
-      <br />
-      <br />
-      
+
+  <main class="hero-bg">
+    <!-- Background video -->
+    <video
+      class="bg-video"
+      src="/video-hero.mp4"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="auto"
+    ></video>
+
+    <!-- White-to-transparent gradient overlay for readability -->
+    <div class="hero-overlay"></div>
+
+    <!-- Left-aligned content -->
+    <div class="hero-content">
       <h1>
-        I transform complex ideas into viable projects 
-        with a positive impact on nature and communities
+        I connect strategy, business, and ecology to make complex projects viable.
       </h1>
 
       <h2>
-        I design, develop, and launch products, services, and organizations <br> 
-        where technology, business, and nature work together.
+        I partner with institutions and business leaders from strategic design to execution, integrating technology and ecosystem restoration into profitable models.
       </h2>
-
-      <script 
-        src="https://unpkg.com/@vapi-ai/client-sdk-react/dist/embed/widget.umd.js" 
-        async 
-        type="text/javascript"
-      ></script>
-
-      <vapi-widget
-        public-key="9c013bc3-c3cc-4d35-8daa-a84c50e43f1e"
-        assistant-id="5725b18b-a802-40f0-8433-67ec6aca0ecf"
-        mode="voice"
-        theme="dark"
-        position="bottom-right"
-        size="compact"
-        start-button-text="AI Chat"
-      ></vapi-widget>
 
       <div class="hero-buttons">
         <a href="/en/projects" class="btn btn-secondary">VIEW PROJECTS</a>
       </div>
-    </main>
-  </div>
+    </div>
+  </main>
+
   <Footer />
 </Layout>
+
+<style>
+  .hero-bg {
+    position: relative;
+    width: 100%;
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    overflow: hidden;
+    text-align: left;
+    color: #0d0d0d;
+  }
+
+  .bg-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+  }
+
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.948) 0%,
+      rgba(255, 255, 255, 0.59) 55%,
+      rgba(77, 111, 78, 0.679) 100%
+    );
+    z-index: 1;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 720px;
+    padding: 4rem 1.5rem 4rem clamp(1.5rem, 6vw, 6rem);
+  }
+
+  .hero-content h1 {
+    font-size: clamp(2rem, 4.5vw, 3.3rem);
+    line-height: 1.15;
+    margin-bottom: 1.25rem;
+    color: #0d0d0d;
+  }
+
+  .hero-content h2 {
+    font-size: clamp(1.05rem, 1.7vw, 1.3rem);
+    font-weight: 400;
+    line-height: 1.55;
+    margin-bottom: 2rem;
+    color: #2b2b2b;
+  }
+
+  .hero-buttons {
+    display: flex;
+    justify-content: flex-start;
+    gap: 1rem;
+  }
+
+  .hero-buttons .btn-secondary {
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.15s ease;
+  }
+
+  .hero-buttons .btn-secondary:hover {
+    background-color: var(--color-strong); /* #003414 */
+    border-color: var(--color-strong);
+    color: #ffffff;
+  }
+
+  .hero-buttons .btn-secondary:active {
+    background-color: var(--color-foreground); /* #083b22 */
+    border-color: var(--color-foreground);
+    color: #ffffff;
+    transform: scale(0.98);
+  }
+</style>

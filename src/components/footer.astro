@@ -1,16 +1,40 @@
 <footer class="footer">
+  <!-- Bloque de Newsletter -->
+  <div class="footer-newsletter">
+    <p class="newsletter-title">Notas de campo y estrategia</p>
+    <p class="newsletter-desc">
+      Recibe mis ensayos sobre diseño estratégico, negocio y restauración de ecosistemas.
+    </p>
+    <a
+      href="https://preview.mailerlite.io/preview/2473087/forms/208177616479323516"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="newsletter-btn"
+    >
+      SUSCRIBIRME A LA NEWSLETTER
+    </a>
+  </div>
 
+  <!-- Enlace discreto a tu web artística -->
+  <div class="footer-art">
+    <span>Práctica artística → </span>
+    <a href="https://www.naun.xyz" target="_blank" rel="noopener noreferrer">
+      naun.xyz
+    </a>
+  </div>
+
+  <!-- Redes sociales -->
   <div class="social-links">
-    <a href="https://www.linkedin.com/in/nahun/" target="_blank" aria-label="LinkedIn">
+    <a href="https://www.linkedin.com/in/nahun/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
       <img src="/linkedin.svg" alt="LinkedIn" />
     </a>
-    <a href="https://www.instagram.com/nahun.saldana/" target="_blank" aria-label="Instagram">
+    <a href="https://www.instagram.com/nahun.saldana/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
       <img src="/instagram.svg" alt="Instagram" />
     </a>
-    <a href="https://www.youtube.com/@nahun.saldana" target="_blank" aria-label="YouTube">
+    <a href="https://www.youtube.com/@nahun.saldana" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
       <img src="/youtube.svg" alt="YouTube" />
     </a>
-    <a href="https://substack.com/@nahunsaldana?" target="_blank" aria-label="Substack">
+    <a href="https://substack.com/@nahunsaldana" target="_blank" rel="noopener noreferrer" aria-label="Substack">
       <img src="/substack.svg" alt="Substack" />
     </a>
   </div>
@@ -18,41 +42,97 @@
 
 <style is:global>
   .footer {
-  display: flex;
-  flex-direction: column; /* apilar p + links */
-  align-items: center;    /* centrar horizontalmente */
-  justify-content: center;/* opcional, centra vertical si el footer tiene altura */
-  text-align: center;
-  padding: 40px 20px;
-  
- 
-  color: var(--color-foreground);
-  font-family: "Barlow", sans-serif;
-}
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 20px 40px;
+    border-top: 1px solid rgba(0, 52, 20, 0.12);
+    color: var(--color-foreground);
+    font-family: "Barlow", sans-serif;
+  }
 
-.footer p {
-  margin-bottom: 20px;
-  font-weight: 600;
-  font-size: 1rem;
-}
+  /* Newsletter */
+  .footer-newsletter {
+    max-width: 480px;
+    margin-bottom: 32px;
+  }
 
-.social-links {
-  display: flex;
-  justify-content: center; /* centrar los iconos horizontalmente */
-  gap: 20px;
-  flex-wrap: wrap;        /* que bajen en mobile si no caben */
-}
+  .newsletter-title {
+    font-family: "Playfair Display", serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin: 0 0 8px 0;
+    color: var(--color-strong);
+  }
 
-.social-links a img {
-  width: 12px;
-  height: 12px;
-  transition: transform 0.2s ease, filter 0.2s ease;
-  filter: grayscale(0.8);
-}
+  .newsletter-desc {
+    font-size: 0.95rem;
+    font-weight: 400;
+    line-height: 1.5;
+    margin: 0 0 18px 0;
+    opacity: 0.85;
+  }
 
-.social-links a:hover img {
-  transform: scale(1.1);
-  filter: grayscale(0);
-}
+  .newsletter-btn {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: var(--radius);
+    border: 1px solid var(--color-strong);
+    color: var(--color-strong);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+    transition: background-color 0.25s ease, color 0.25s ease, transform 0.15s ease;
+  }
 
+  .newsletter-btn:hover {
+    background-color: var(--color-strong);
+    color: #ffffff;
+  }
+
+  .newsletter-btn:active {
+    transform: scale(0.98);
+  }
+
+  /* Práctica artística */
+  .footer-art {
+    font-size: 0.85rem;
+    margin-bottom: 24px;
+    opacity: 0.8;
+  }
+
+  .footer-art a {
+    color: var(--color-strong);
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s ease;
+  }
+
+  .footer-art a:hover {
+    border-bottom-color: var(--color-strong);
+  }
+
+  /* Iconos sociales */
+  .social-links {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .social-links a img {
+    width: 18px;
+    height: 18px;
+    transition: transform 0.2s ease, filter 0.2s ease;
+    filter: grayscale(0.8);
+  }
+
+  .social-links a:hover img {
+    transform: scale(1.1);
+    filter: grayscale(0);
+  }
 </style>

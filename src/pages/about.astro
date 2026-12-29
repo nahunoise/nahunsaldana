@@ -3,122 +3,353 @@ import Layout from "../layouts/Layout.astro";
 import Navbar from "../components/navbar.astro";
 import Footer from "../components/footer.astro";
 ---
-<Layout title="Inicio" bgClass="bg-special">
-   <Navbar />
-   
+
+<Layout title="Sobre mí" bgClass="bg-special">
+  <Navbar />
+
   <div class="container">
-   
-    <slot />
-    <img src="/nahun_foto.png" alt="Foto" class="hero-foto" />
-    
-    <!-- Añadido style="text-align: left;" para forzar la alineación -->
-    <main class="hero" style="text-align: left;">
-       
-      <h4 style="max-width: 650px; width: 100%;">
-        Llevo más de diez años diseñando y lanzando productos y servicios digitales que ayudan a las personas a adoptar mejores hábitos, <a href="https://elcomercio.pe/publirreportaje/aliviamed-consultas-medicas-a-una-llamada-de-distancia-noticia/">salud</a>, <a href="https://www.bbva.com/es/educacion/">educación</a>, <a href="https://www.bbva.com/es/clima/">clima</a> y <a href="https://www.findevgateway.org/es/blog/2016/03/bim-la-plataforma-comun-de-inclusion-financiera-en-el-peru">economías en desarrollo</a>. 
-        He trabajado con startups, gobiernos, laboratorios de innovación y organizaciones internacionales. 
-        <br></br>
-        Entre mis clientes se encuentra el <a href="https://www.bbva.com/es/innovacion/bbva-muestra-dos-colecciones-de-nft-en-el-meta-world-congress/" target="_blank">BBVA</a>, <a href="https://www.ilo.org/" target="_blank">OIT</a>, <a href="https://www.victoria-lab.com/" target="_blank">La victoria Lab</a> (Laboratorio de Innovación del grupo Intercorp), <a href="https://www.gob.pe/minsalud" target="_blank">Ministerio de Salud del Perú</a>, <a href="https://www.estrellagalicia.com/" target="_blank">Estrella Galicia</a>, <a href="https://www.up.edu.pe/" target="_blank">Universidad del Pacífico</a>, entre otros. <br></br>
-        He sido mentor en programas de innovación en el Instituto Europeo de Diseño (IED) y dando conferencias para la Universidad de Lima y la Universidad Complutense de Madrid. Actualmente formo parte de la red de mentores internacionales en <a href="https://www.labelsessions.com/" target="_blank">Label Sessions</a> basado en Londres. 
-        <br></br>
-        Combino diseño, tecnología y experimentación: pruebo rápido, decido con evidencia y acompaño cada solución de principio a fin, métricas incluidas. Lidero equipos de producto y desarrollo ágil y rindo cuentas a la alta dirección y a juntas directivas.
-        Creo que una solución no solo debe funcionar en el mercado, sino también dejar ecosistemas más sostenibles y regenerativos.
-        <br></br>
-        He emprendido diferentes tipos de proyectos de innovación, desde startups hasta intraemprendimientos corporativos, pasando por laboratorios de diseño especulativo y proyectos de arte sonoro:
-      <a href="https://www.copiloto.pe/" target="_blank">Copiloto</a>, la primera agencia con propósito de Perú
-– <a href="https://medium.com/@detona" target="_blank">Detona</a>, laboratorio de diseño especulativo
-– <a href="https://www.youtube.com/@Kreante/featured"_blank">Kreante Academy</a> , la primera academia no-code de Latinoamérica
-También he impulsado intraemprendimientos en el mundo corporativo como <a href="https://elcomercio.pe/publirreportaje/aliviamed-consultas-medicas-a-una-llamada-de-distancia-noticia/" target="_blank">AliviaMed</a> en el grupo Intercorp y <a href="https://www.naun.xyz" target="_blank">proyectos de arte sonoro</a>.
-      </h4>
-
-      <!-- BLOQUE DE CHARLAS Y MEDIOS -->
-      <div class="media-section" style="max-width: 650px; width: 100%; margin-top: 2rem;">
-        <h3 style="margin-bottom: 1rem; font-size: 1.2rem;">Charlas y Entrevistas</h3>
-        
-        <div class="media-grid">
-          <!-- Tarjeta de video 1 -->
-          <div class="media-card">
-            <iframe 
-              width="100%" 
-              height="160" 
-              src="https://www.youtube.com/embed/6oTNSYonOTo?si=KOq5mTJk9jdbVtKG" 
-              title="Entrevista o charla 1" 
-              frameborder="0" 
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-              allowfullscreen
-              style="border-radius: 8px;">
-            </iframe>
-            <p style="font-size: 0.85rem; margin-top: 0.5rem; opacity: 0.8;">
-#43 Nahun Saldaña // UX Design</p>
-          </div>
-
-          <!-- Tarjeta de video 2 -->
-          <div class="media-card">
-            <iframe 
-              width="100%" 
-              height="160" 
-              src="https://www.youtube.com/embed/nEB0KHMVnXo?si=L8P1YNHaFb_JkTGJ" 
-              title="Entrevista o charla 2" 
-              frameborder="0" 
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-              allowfullscreen
-              style="border-radius: 8px;">
-            </iframe>
-            <p style="font-size: 0.85rem; margin-top: 0.5rem; opacity: 0.8;">Pensar los Sonidos</p>
-
-            
-          </div>
-
-          
-          <!-- Tarjeta de video 2 -->
-          <div class="media-card">
-            
-           
-
-            
-          </div>
-          
+    <main class="about-page">
+      <!-- BIO EN DOS COLUMNAS -->
+      <section class="about-layout">
+        <div class="about-photo-col">
+          <img
+            src="/nahun_foto.png"
+            alt="Nahun Saldaña Macedo"
+            class="about-foto"
+          />
         </div>
-        
-      </div>
 
-      <a href="https://www.profilesinclimate.org/profiles/listen-to-yourself-hearing-your-relationship-to-the-world" target="_blank" rel="noopener noreferrer"> Interview at Profiles in Climate: Listen to Yourself: Hearing Your Relationship to the World</a>
+        <div class="about-text-col">
+          <p>
+            Llevo más de diez años diseñando y lanzando productos y servicios
+            digitales que ayudan a las personas a adoptar mejores hábitos en{" "}
+            <a
+              href="https://elcomercio.pe/publirreportaje/aliviamed-consultas-medicas-a-una-llamada-de-distancia-noticia/"
+              target="_blank"
+              rel="noopener noreferrer">salud</a
+            >,{" "}
+            <a
+              href="https://www.bbva.com/es/educacion/"
+              target="_blank"
+              rel="noopener noreferrer">educación</a
+            >,{" "}
+            <a
+              href="https://www.bbva.com/es/clima/"
+              target="_blank"
+              rel="noopener noreferrer">clima</a
+            >{" "}
+            y{" "}
+            <a
+              href="https://www.findevgateway.org/es/blog/2016/03/bim-la-plataforma-comun-de-inclusion-financiera-en-el-peru"
+              target="_blank"
+              rel="noopener noreferrer">economías en desarrollo</a
+            >. He trabajado con startups, gobiernos, laboratorios de innovación
+            y organizaciones internacionales.
+          </p>
 
-      <a href="https://youtu.be/iYImV738vqc?si=o6iTKS1zKlIkCzEj" target="_blank" rel="noopener noreferrer"> 
-Conjeturas y reflexiones sobre los principios de diseño en servicios de salud</a>
-<br ></br>
-<iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/episode/79SovMbsN6oeQtTpNAc38L?utm_source=generator&theme=0&si=4f8987fd806f4322" width="500" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-      <blockquote class="wp-embedded-content" data-secret="RwQw5ebop4"><a href="https://wp.earth.fm/podcast/interview-nahun-saldana/">Interview: Nahun Saldaña</a></blockquote><iframe sandbox="allow-scripts" security="restricted" src="https://wp.earth.fm/podcast/interview-nahun-saldana/embed/#?secret=RwQw5ebop4" width="500" height="350" title="&#8220;Interview: Nahun Saldaña&#8221; &#8212; wp.earth.fm" data-secret="RwQw5ebop4" frameborder="0" marginwidth="0" marginheight="0" scrolling="no" class="wp-embedded-content"></iframe><script>
-/*! This file is auto-generated */
-!function(d,l){"use strict";l.querySelector&&d.addEventListener&&"undefined"!=typeof URL&&(d.wp=d.wp||{},d.wp.receiveEmbedMessage||(d.wp.receiveEmbedMessage=function(e){var t=e.data;if((t||t.secret||t.message||t.value)&&!/[^a-zA-Z0-9]/.test(t.secret)){for(var s,r,n,a=l.querySelectorAll('iframe[data-secret="'+t.secret+'"]'),o=l.querySelectorAll('blockquote[data-secret="'+t.secret+'"]'),c=new RegExp("^https?:$","i"),i=0;i<o.length;i++)o[i].style.display="none";for(i=0;i<a.length;i++)s=a[i],e.source===s.contentWindow&&(s.removeAttribute("style"),"height"===t.message?(1e3<(r=parseInt(t.value,10))?r=1e3:~~r<200&&(r=200),s.height=r):"link"===t.message&&(r=new URL(s.getAttribute("src")),n=new URL(t.value),c.test(n.protocol))&&n.host===r.host&&l.activeElement===s&&(d.top.location.href=t.value))}},d.addEventListener("message",d.wp.receiveEmbedMessage,!1),l.addEventListener("DOMContentLoaded",function(){for(var e,t,s=l.querySelectorAll("iframe.wp-embedded-content"),r=0;r<s.length;r++)(t=(e=s[r]).getAttribute("data-secret"))||(t=Math.random().toString(36).substring(2,12),e.src+="#?secret="+t,e.setAttribute("data-secret",t)),e.contentWindow.postMessage({message:"ready",secret:t},"*")},!1)))}(window,document);
-//# sourceURL=https://wp.earth.fm/wp-includes/js/wp-embed.min.js
-</script>
+          <p>
+            Entre mis clientes se encuentran el{" "}
+            <a
+              href="https://www.bbva.com/es/innovacion/bbva-muestra-dos-colecciones-de-nft-en-el-meta-world-congress/"
+              target="_blank"
+              rel="noopener noreferrer">BBVA</a
+            >,{" "}
+            <a
+              href="https://www.ilo.org/"
+              target="_blank"
+              rel="noopener noreferrer">OIT</a
+            >,{" "}
+            <a
+              href="https://www.victoria-lab.com/"
+              target="_blank"
+              rel="noopener noreferrer">La Victoria Lab</a
+            >{" "}
+            (Laboratorio de Innovación del grupo Intercorp),{" "}
+            <a
+              href="https://www.gob.pe/minsalud"
+              target="_blank"
+              rel="noopener noreferrer">Ministerio de Salud del Perú</a
+            >,{" "}
+            <a
+              href="https://www.estrellagalicia.com/"
+              target="_blank"
+              rel="noopener noreferrer">Estrella Galicia</a
+            >{" "}
+            y la{" "}
+            <a
+              href="https://www.up.edu.pe/"
+              target="_blank"
+              rel="noopener noreferrer">Universidad del Pacífico</a
+            >, entre otros.
+          </p>
 
+          <p>
+            He sido mentor en programas de innovación en el Instituto Europeo de
+            Diseño (IED) y conferenciante en la Universidad de Lima y la
+            Universidad Complutense de Madrid. Actualmente formo parte de la red
+            de mentores internacionales en{" "}
+            <a
+              href="https://www.labelsessions.com/"
+              target="_blank"
+              rel="noopener noreferrer">Label Sessions</a
+            >, con base en Londres.
+          </p>
 
+          <p>
+            Combino diseño, tecnología y experimentación: pruebo rápido, decido
+            con evidencia y acompaño cada solución de principio a fin, métricas
+            incluidas. Lidero equipos de producto y desarrollo ágil y rindo
+            cuentas a la alta dirección y a juntas directivas. Creo que una
+            solución no solo debe funcionar en el mercado, sino también dejar
+            ecosistemas más sostenibles y regenerativos.
+          </p>
 
+          <p>
+            He emprendido distintos proyectos de innovación —desde startups
+            hasta intraemprendimientos corporativos, laboratorios de diseño
+            especulativo y arte sonoro—:{" "}
+            <a
+              href="https://www.copiloto.pe/"
+              target="_blank"
+              rel="noopener noreferrer">Copiloto</a
+            >{" "}
+            (primera agencia con propósito de Perú),{" "}
+            <a
+              href="https://medium.com/@detona"
+              target="_blank"
+              rel="noopener noreferrer">Detona</a
+            >{" "}
+            (laboratorio de diseño especulativo) y{" "}
+            <a
+              href="https://www.youtube.com/@Kreante/featured"
+              target="_blank"
+              rel="noopener noreferrer">Kreante Academy</a
+            >{" "}
+            (primera academia no-code de Latinoamérica). También he impulsado
+            intraemprendimientos como{" "}
+            <a
+              href="https://elcomercio.pe/publirreportaje/aliviamed-consultas-medicas-a-una-llamada-de-distancia-noticia/"
+              target="_blank"
+              rel="noopener noreferrer">AliviaMed</a
+            >{" "}
+            en el grupo Intercorp y mi{" "}
+            <a
+              href="https://www.naun.xyz"
+              target="_blank"
+              rel="noopener noreferrer">práctica de arte sonoro</a
+            >.
+          </p>
 
+          <div class="hero-buttons">
+            <a href="/contact" class="btn btn-primary">CONECTAR</a>
+            <a href="/projects" class="btn btn-secondary">VER PROYECTOS</a>
+          </div>
+        </div>
+      </section>
 
+      <!-- CHARLAS, ENTREVISTAS Y PODCASTS -->
+      <section class="media-section">
+        <h2>Charlas y entrevistas</h2>
 
+        <div class="media-grid">
+          <div class="media-card">
+            <iframe
+              src="https://www.youtube.com/embed/V3-pNuTFWMY"
+              title="Nature Speaks, Who’s Listening? | Nahun Saldaña | The Gap in Between 2026"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+              loading="lazy"
+            ></iframe>
+            <p class="media-caption">
+              Nature Speaks, Who’s Listening? — The Gap in Between 2026 (Social Nest Foundation)
+            </p>
+          </div>
 
-      <!-- ESTILOS ESPECÍFICOS PARA LA REJILLA RESPONSIVE -->
-      <style>
-        .media-grid {
-          display: grid;
-          grid-template-columns: 1fr;
-          gap: 1rem;
-        }
-        @media (min-width: 900px) {
-          .media-grid {
-            grid-template-columns: 1fr 1fr;
-          }
-        }
-      </style>
-      <div class="hero-buttons">
-        <a href="/contact" class="btn btn-primary">CONECTAR</a>
-        <a href="/projects" class="btn btn-secondary">VER PROYECTOS</a>
-      </div>
-      
-      <Footer />
+          <div class="media-card">
+            <iframe
+              src="https://www.youtube.com/embed/6oTNSYonOTo?si=KOq5mTJk9jdbVtKG"
+              title="#43 Nahun Saldaña // UX Design"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+              loading="lazy"
+            ></iframe>
+            <p class="media-caption">#43 Nahun Saldaña // UX Design</p>
+          </div>
+
+          <div class="media-card">
+            <iframe
+              src="https://www.youtube.com/embed/nEB0KHMVnXo?si=L8P1YNHaFb_JkTGJ"
+              title="Pensar los Sonidos"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+              loading="lazy"
+            ></iframe>
+            <p class="media-caption">Pensar los Sonidos</p>
+          </div>
+        </div>
+
+        <div class="podcast-embed">
+          <iframe
+            data-testid="embed-iframe"
+            style="border-radius:12px"
+            src="https://open.spotify.com/embed/episode/79SovMbsN6oeQtTpNAc38L?utm_source=generator&theme=0&si=4f8987fd806f4322"
+            width="100%"
+            height="152"
+            frameborder="0"
+            allowfullscreen
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+            loading="lazy"
+          ></iframe>
+        </div>
+
+        <ul class="media-links">
+          <li>
+            <a
+              href="https://www.profilesinclimate.org/profiles/listen-to-yourself-hearing-your-relationship-to-the-world"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Interview at Profiles in Climate: Listen to Yourself — Hearing Your Relationship to the World
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://youtu.be/iYImV738vqc?si=o6iTKS1zKlIkCzEj"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Conjeturas y reflexiones sobre los principios de diseño en servicios de salud
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://wp.earth.fm/podcast/interview-nahun-saldana/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Interview at Earth.fm: Nahun Saldaña
+            </a>
+          </li>
+        </ul>
+      </section>
     </main>
   </div>
+
+  <Footer />
 </Layout>
+
+<style>
+  .about-page {
+    max-width: 960px;
+    margin: 2rem auto 4rem;
+  }
+
+  /* ---------- Bio en dos columnas ---------- */
+  .about-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  @media (min-width: 850px) {
+    .about-layout {
+      grid-template-columns: 320px 1fr;
+      gap: 4rem;
+    }
+  }
+
+  .about-foto {
+    width: 100%;
+    aspect-ratio: 4 / 5; /* Cambia a 3 / 2 si tu foto es horizontal */
+    object-fit: cover;
+    border-radius: 12px;
+    display: block;
+  }
+
+  .about-text-col p {
+    font-size: 1.05rem;
+    line-height: 1.65;
+    margin: 0 0 1.2rem;
+    color: var(--color-foreground);
+  }
+
+  .about-text-col a:not(.btn) {
+    color: var(--color-strong);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .hero-buttons {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+  }
+
+  /* ---------- Charlas y entrevistas ---------- */
+  .media-section {
+    margin-top: 4rem;
+    padding-top: 3rem;
+    border-top: 1px solid rgba(8, 59, 34, 0.18);
+  }
+
+  .media-section h2 {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    margin: 0 0 1.5rem;
+  }
+
+  .media-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  @media (min-width: 750px) {
+    .media-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .media-card iframe {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 10px;
+    display: block;
+  }
+
+  .media-caption {
+    font-size: 0.88rem;
+    margin: 0.5rem 0 0;
+    opacity: 0.8;
+  }
+
+  .podcast-embed {
+    margin-top: 2rem;
+  }
+
+  .media-links {
+    list-style: none;
+    padding: 0;
+    margin: 2rem 0 0;
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .media-links a {
+    color: var(--color-strong);
+    font-weight: 500;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(0, 52, 20, 0.25);
+    padding-bottom: 2px;
+    transition: border-color 0.2s ease;
+  }
+
+  .media-links a:hover {
+    border-bottom-color: var(--color-strong);
+  }
+</style>

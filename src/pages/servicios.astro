@@ -1,90 +1,63 @@
 ---
-// Ruta: src/pages/servicios.astro  →  https://www.nahunsaldana.com/servicios
-// Ajusta la ruta del layout si tu archivo se llama distinto.
 import Layout from "../layouts/Layout.astro";
+import Navbar from "../components/navbar.astro";
+import Footer from "../components/footer.astro";
 
 /* ------------------------------------------------------------------
    DATOS EDITABLES
 ------------------------------------------------------------------ */
-const email = "nahun.saldana.macedo@gmail.com"; // idealmente uno con tu dominio
-const reservaUrl = "https://calendly.com/nahun/conversas"; // pega aquí tu enlace de Cal.com / Calendly cuando lo tengas
-const mostrarPrecios = false; // pon false para ocultar todos los precios
+const email = "nahun.saldana.macedo@gmail.com";
+const reservaUrl = "https://calendly.com/nahun/conversas";
 
-const asuntoContacto = encodeURIComponent("Quiero hablar de un proyecto");
-const asuntoDiagnostico = encodeURIComponent("Diagnóstico de paisaje sonoro");
+const asuntoContacto = encodeURIComponent("Consulta sobre un proyecto");
 const mailto = `mailto:${email}?subject=${asuntoContacto}`;
-const mailtoDiagnostico = `mailto:${email}?subject=${asuntoDiagnostico}`;
-
-const ctaUrl = reservaUrl || mailto;
-const ctaTexto = reservaUrl
-  ? "Reservar una conversación de 30 min"
-  : "Escríbeme para hablar 30 min";
 
 const servicios = [
   {
-    id: "workshop",
-    titulo: "Workshop de innovación y futuros",
-    paraQuien:
-      "Para equipos directivos, laboratorios de innovación, escuelas y programas de emprendimiento.",
+    id: "direccion",
+    titulo: "Dirección y Diseño de Proyectos de Impacto",
+    paraQuien: "Para corporaciones, fundaciones y banca de desarrollo.",
     descripcion:
-      "Una sesión facilitada para explorar un reto, imaginar escenarios futuros y salir con ideas priorizadas y próximos pasos claros.",
-    incluye: [
-      "Preparación previa con tu equipo",
-      "Diseño y facilitación de la sesión",
-      "Resumen con conclusiones y hoja de ruta",
-    ],
-    formato: "Media jornada o jornada completa, presencial en Madrid u online",
-    precio: "Desde 800 €",
+      "Acompaño a organizaciones a convertir retos sociales o ambientales en programas, pilotos y modelos viables en territorio.",
+    // Opcional: guarda la foto en public/ y pon la ruta aquí (ej. "/servicio-impacto.jpg")
+    imagen: "",
+    alt: "Sesión de dirección y diseño de proyectos en territorio",
   },
   {
-    id: "sprint",
-    titulo: "Sprint de validación",
-    paraQuien:
-      "Para startups y equipos que van a lanzar o rediseñar un producto o servicio.",
+    id: "estrategia",
+    titulo: "Estrategia de Naturaleza y Transición",
+    paraQuien: "Para equipos de sostenibilidad y dirección.",
     descripcion:
-      "Dos semanas para probar tu idea con usuarios reales antes de invertir más tiempo y dinero.",
-    incluye: [
-      "Definición del reto y de lo que hay que validar",
-      "Entrevistas o pruebas con usuarios reales",
-      "Mapa del recorrido del cliente y prototipo",
-      "Informe con recomendaciones concretas",
-    ],
-    formato: "2 semanas, con alcance y entregables definidos desde el inicio",
-    precio: "Desde 1.500 €",
+      "Ayudo a traducir metas y marcos ambientales (ESRS E4, TNFD) en iniciativas concretas, alianzas y narrativas sólidas.",
+    imagen: "",
+    alt: "Trabajo estratégico de sostenibilidad y restauración de ecosistemas",
   },
   {
-    id: "mentoria",
-    titulo: "Mentoría estratégica",
-    paraQuien:
-      "Para fundadores, directivos y líderes de proyectos de impacto.",
+    id: "laboratorios",
+    titulo: "Laboratorios de Diseño y Validación",
+    paraQuien: "Para equipos que necesitan alinear y probar antes de invertir.",
     descripcion:
-      "Sesiones individuales para pensar en voz alta un reto complejo: producto, estrategia, equipo o transición hacia la sostenibilidad.",
-    incluye: [
-      "Sesiones individuales de 60 a 90 minutos",
-      "Foco en un reto real de tu proyecto",
-      "Acuerdos y próximos pasos al final de cada sesión",
-    ],
-    formato: "Online",
-    precio: "Sesión suelta 90 €, bono de 4 sesiones 320 €",
+      "Sesiones ejecutivas y pilotos cortos para probar hipótesis con actores reales antes de comprometer grandes presupuestos.",
+    imagen: "",
+    alt: "Facilitación de taller ejecutivo de diseño y validación",
   },
 ];
 
 const pasos = [
   {
-    titulo: "Conversación inicial de 30 minutos, sin coste",
-    texto: "Entiendo tu reto y te digo con honestidad si puedo ayudarte.",
+    titulo: "Contexto inicial",
+    texto: "Me escribes con tu reto o conversamos brevemente para evaluar encaje.",
   },
   {
     titulo: "Propuesta cerrada",
-    texto: "Alcance, fechas y precio claros antes de empezar.",
+    texto: "Alcance, fases y calendario claros antes de empezar.",
   },
   {
-    titulo: "Entrega y seguimiento",
+    titulo: "Ejecución y seguimiento",
     texto: "Te acompaño hasta que tengas resultados que puedas usar.",
   },
 ];
 
-// Añade aquí el resultado de cada proyecto cuando lo tengas (campo "resultado").
 const casos = [
   {
     titulo: "Escuchadores",
@@ -105,41 +78,30 @@ const casos = [
 ---
 
 <Layout title="Servicios">
+  <Navbar />
+
   <div class="container">
-    <!-- Si ya tienes un componente de header/menú, sustituye este bloque por él
-         y añade el enlace a /servicios en tu lista de navegación. -->
-    <header class="header">
-      <a class="logo" href="/">
-        <img src="/logo.svg" alt="Nahun Saldaña Macedo" height="28" />
-      </a>
-      <button class="menu-btn" id="menuBtn" aria-label="Abrir menú">☰</button>
-    </header>
-
-    <nav class="fullscreen-menu" id="menu" aria-label="Principal">
-      <button class="close-btn" id="closeBtn" aria-label="Cerrar menú">×</button>
-      <ul>
-        <li><a href="/about">SOBRE MÍ</a></li>
-        <li><a href="/projects">PROYECTOS</a></li>
-        <li><a href="/services">SERVICIOS</a></li>
-        <li><a href="/libros">MIS LIBROS</a></li>
-        <li><a href="/jardindigital">JARDÍN DIGITAL</a></li>
-        <li><a href="/contact">CONTACTO</a></li>
-        <li><a href="/en/">EN</a></li>
-      </ul>
-    </nav>
-
     <main class="pagina">
       <!-- INTRODUCCIÓN -->
       <section class="intro">
-        <h1>Trabajemos juntos</h1>
+        <h1>Servicios</h1>
         <p class="lede">
-          Acompaño a organizaciones, startups e instituciones a convertir retos
-          complejos en proyectos viables, con diseño, tecnología y un enfoque
-          regenerativo. Trabajo en formatos cortos y con alcance cerrado, para
-          que veas resultados desde la primera semana.
+          Conecto estrategia, negocio y ecología para hacer viables proyectos
+          complejos. Acompaño a instituciones y líderes empresariales desde el
+          diseño estratégico hasta la ejecución.
         </p>
         <div class="acciones">
-          <a class="cta cta-primary" href={ctaUrl}>{ctaTexto}</a>
+          <a class="cta cta-primary" href={mailto}>
+            Escríbeme sobre tu proyecto
+          </a>
+          <a
+            class="cta cta-secondary"
+            href={reservaUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Agendar llamada exploratoria
+          </a>
         </div>
       </section>
 
@@ -154,55 +116,30 @@ const casos = [
               </div>
               <div class="servicio-cuerpo">
                 <p>{s.descripcion}</p>
-                <ul class="incluye">
-                  {s.incluye.map((item) => (
-                    <li>{item}</li>
-                  ))}
-                </ul>
-                <dl class="meta">
-                  <div>
-                    <dt>Formato</dt>
-                    <dd>{s.formato}</dd>
-                  </div>
-                  {mostrarPrecios && (
-                    <div>
-                      <dt>Inversión</dt>
-                      <dd class="precio">{s.precio}</dd>
-                    </div>
-                  )}
-                </dl>
+                {s.imagen && (
+                  <img
+                    class="servicio-img"
+                    src={s.imagen}
+                    alt={s.alt}
+                    loading="lazy"
+                  />
+                )}
               </div>
             </article>
           ))
         }
-      </section>
 
-      <!-- ESCUCHADORES -->
-      <section class="escuchadores" id="escuchadores">
-        <h2>¿Tienes un hotel, una finca, una escuela o un espacio natural?</h2>
-        <p>
-          Con Escuchadores medimos y ponemos en valor la biodiversidad sonora de
-          tu espacio con sensores y análisis con IA. Somos socios tecnológicos
-          de Quiet Parks International en España.
-        </p>
-        <p>
-          El diagnóstico de paisaje sonoro incluye una visita, grabaciones en tu
-          entorno y un informe breve con las especies e indicadores que
-          detectamos.
-        </p>
-        <div class="acciones">
-          <a class="cta cta-claro" href={mailtoDiagnostico}>
-            Pedir presupuesto del diagnóstico
-          </a>
+        <!-- ENLACE DISCRETO A ESCUCHADORES -->
+        <p class="escuchadores-nota">
+          ¿Buscas monitoreo bioacústico en campo o talleres de escucha? →{" "}
           <a
-            class="cta cta-borde"
             href="https://www.escuchadores.com/"
             target="_blank"
-            rel="noopener"
+            rel="noopener noreferrer"
           >
-            Conocer Escuchadores
+            Conoce Escuchadores
           </a>
-        </div>
+        </p>
       </section>
 
       <!-- CÓMO TRABAJO -->
@@ -227,7 +164,7 @@ const casos = [
           {
             casos.map((c) => (
               <li>
-                <a href={c.url} target="_blank" rel="noopener">
+                <a href={c.url} target="_blank" rel="noopener noreferrer">
                   <span class="caso-titulo">{c.titulo}</span>
                   <span class="caso-detalle">{c.detalle}</span>
                 </a>
@@ -243,31 +180,30 @@ const casos = [
 
       <!-- CIERRE -->
       <section class="cierre">
-        <h2>¿Hablamos?</h2>
-        <p>Cuéntame tu reto en una conversación de 30 minutos.</p>
+        <h2>¿Tienes un proyecto o reto en marcha?</h2>
+        <p>
+          Escríbeme con un breve contexto o agenda directamente una llamada
+          exploratoria si prefieres hablarlo en vivo.
+        </p>
         <div class="acciones">
-          <a class="cta cta-primary" href={ctaUrl}>{ctaTexto}</a>
-          <a class="cta cta-secondary" href={mailto}>{email}</a>
+          <a class="cta cta-primary" href={mailto}>
+            Escríbeme sobre tu proyecto
+          </a>
+          <a
+            class="cta cta-secondary"
+            href={reservaUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Agendar llamada exploratoria
+          </a>
         </div>
       </section>
     </main>
   </div>
-</Layout>
 
-<script>
-  const menu = document.getElementById("menu");
-  document
-    .getElementById("menuBtn")
-    ?.addEventListener("click", () => menu?.classList.add("open"));
-  document
-    .getElementById("closeBtn")
-    ?.addEventListener("click", () => menu?.classList.remove("open"));
-  menu
-    ?.querySelectorAll("a")
-    .forEach((a) =>
-      a.addEventListener("click", () => menu.classList.remove("open"))
-    );
-</script>
+  <Footer />
+</Layout>
 
 <style>
   .pagina {
@@ -278,9 +214,7 @@ const casos = [
   }
 
   .pagina p,
-  .pagina li,
-  .pagina dd,
-  .pagina dt {
+  .pagina li {
     line-height: 1.55;
   }
 
@@ -293,7 +227,7 @@ const casos = [
 
   /* ---------- Introducción ---------- */
   .intro {
-    padding: 2.5rem 0 3.5rem;
+    padding: 2rem 0 3.5rem;
   }
 
   .intro h1 {
@@ -311,89 +245,64 @@ const casos = [
   /* ---------- Servicios ---------- */
   .servicio {
     display: grid;
-    gap: 1.25rem 3rem;
+    gap: 1rem 3rem;
     padding: 2.5rem 0;
     border-top: 1px solid var(--linea);
+    align-items: start;
   }
 
   .servicio h2 {
-    font-size: clamp(1.5rem, 3vw, 2rem);
-    margin: 0 0 0.75rem;
+    font-size: clamp(1.4rem, 2.8vw, 1.85rem);
+    margin: 0 0 0.5rem;
   }
 
   .para-quien {
     margin: 0;
     max-width: 30rem;
-    opacity: 0.85;
+    font-size: 0.95rem;
+    opacity: 0.78;
   }
 
   .servicio-cuerpo p {
-    margin: 0 0 1rem;
+    margin: 0;
+    font-size: 1.05rem;
     max-width: 38rem;
   }
 
-  .incluye {
-    margin: 0 0 1.5rem;
-    padding-left: 1.1rem;
-    max-width: 38rem;
-  }
-
-  .incluye li {
-    margin-bottom: 0.35rem;
-  }
-
-  .meta {
-    display: grid;
-    gap: 0.9rem;
-    margin: 0;
-  }
-
-  .meta dt {
-    font-weight: 600;
-    font-size: 0.85rem;
-    margin-bottom: 0.15rem;
-  }
-
-  .meta dd {
-    margin: 0;
-  }
-
-  .meta .precio {
-    font-family: "Playfair Display", serif;
-    font-size: 1.25rem;
-    font-weight: 600;
+  .servicio-img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-top: 1.25rem;
   }
 
   @media (min-width: 800px) {
     .servicio {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
     }
   }
 
-  /* ---------- Escuchadores (bloque destacado) ---------- */
-  .escuchadores {
-    margin: 2rem 0 4rem;
-    padding: clamp(1.75rem, 5vw, 3.5rem);
-    border-radius: 16px;
-    background: var(--color-strong);
-    color: #ffffff;
+  /* ---------- Nota discreta Escuchadores ---------- */
+  .escuchadores-nota {
+    border-top: 1px solid var(--linea);
+    padding: 1.75rem 0 3.5rem;
+    margin: 0;
+    font-size: 0.95rem;
+    opacity: 0.85;
   }
 
-  .escuchadores h2 {
-    font-size: clamp(1.6rem, 3.6vw, 2.4rem);
-    max-width: 26ch;
-    margin: 0 0 1.25rem;
-    color: #ffffff;
+  .escuchadores-nota a {
+    color: var(--color-strong);
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s ease;
   }
 
-  .escuchadores p {
-    max-width: 40rem;
-    margin: 0 0 1rem;
-    color: rgba(255, 255, 255, 0.9);
-  }
-
-  .escuchadores .acciones {
-    margin-top: 1.75rem;
+  .escuchadores-nota a:hover {
+    border-bottom-color: var(--color-strong);
   }
 
   /* ---------- Cómo trabajo ---------- */
@@ -427,7 +336,7 @@ const casos = [
     content: counter(paso);
     display: block;
     font-family: "Playfair Display", serif;
-    font-size: 2.4rem;
+    font-size: 2.2rem;
     line-height: 1;
     margin-bottom: 0.75rem;
   }
@@ -506,7 +415,8 @@ const casos = [
 
   .cierre p {
     margin: 0 0 1.5rem;
-    font-size: 1.15rem;
+    font-size: 1.1rem;
+    max-width: 40rem;
   }
 
   /* ---------- Botones ---------- */
@@ -524,7 +434,11 @@ const casos = [
     font-size: 14px;
     text-align: center;
     text-decoration: none;
-    transition: background-color 0.2s, color 0.2s;
+    transition: background-color 0.2s, color 0.2s, transform 0.15s ease;
+  }
+
+  .cta:active {
+    transform: scale(0.98);
   }
 
   .cta-primary {
@@ -547,36 +461,10 @@ const casos = [
     color: #ffffff;
   }
 
-  .cta-claro {
-    background: #ffffff;
-    border-color: #ffffff;
-    color: var(--color-strong);
-  }
-
-  .cta-claro:hover {
-    background: transparent;
-    color: #ffffff;
-  }
-
-  .cta-borde {
-    background: transparent;
-    border-color: rgba(255, 255, 255, 0.7);
-    color: #ffffff;
-  }
-
-  .cta-borde:hover {
-    background: #ffffff;
-    color: var(--color-strong);
-  }
-
   /* ---------- Accesibilidad ---------- */
   .pagina a:focus-visible {
     outline: 2px solid var(--color-strong);
     outline-offset: 3px;
-  }
-
-  .escuchadores a:focus-visible {
-    outline-color: #ffffff;
   }
 
   @media (prefers-reduced-motion: reduce) {
