@@ -18,14 +18,14 @@ const { Content } = await render(post);
 <Layout title={post.data.title}>
   <Navbar />
   
-  <main style="max-width: 720px; margin: 0 auto; padding: 2rem 1rem;">
-    <article>
+  <main class="post-container">
+    <article class="post-content">
       <h1>{post.data.title}</h1>
-      <p><small>{post.data.date}</small></p>
+      <p class="post-date"><small>{post.data.date}</small></p>
       <Content />
     </article>
 
-    <hr style="margin: 3rem 0;" />
+    <hr class="post-divider" />
 
     <section class="substack-cta">
       <h3>¿Te ha parecido útil este texto?</h3>
@@ -41,3 +41,61 @@ const { Content } = await render(post);
     </section>
   </main>
 </Layout>
+
+<style>
+  .post-container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 2rem 1rem 4rem;
+  }
+
+  .post-date {
+    opacity: 0.7;
+    margin-bottom: 2rem;
+  }
+
+  .post-divider {
+    margin: 3rem 0;
+    border: none;
+    border-top: 1px solid rgba(8, 59, 34, 0.2);
+  }
+
+  /* Imágenes del Markdown: mismo ancho que el texto y responsive */
+  .post-content :global(img) {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    margin: 2rem auto;
+  }
+
+  /* Lectura cómoda para el texto del Markdown */
+  .post-content :global(p) {
+    line-height: 1.7;
+    margin-bottom: 1.25rem;
+  }
+
+  .post-content :global(h2) {
+    margin-top: 2.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .post-content :global(h3) {
+    margin-top: 1.75rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .post-content :global(ul),
+  .post-content :global(ol) {
+    margin-bottom: 1.25rem;
+    padding-left: 1.5rem;
+    line-height: 1.65;
+  }
+
+  .post-content :global(a) {
+    color: var(--color-strong);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+</style>
